@@ -11,7 +11,6 @@
 /* ************************************************************************** */
 
 #include "ft_printf.h"
-#include "libft.h"
 
 static int	ft_handle_format(char format, va_list *args)
 {
@@ -33,36 +32,33 @@ static int	ft_handle_format(char format, va_list *args)
 		return (ft_print_hex_upper(va_arg(*args, unsigned int)));
 	else if (format == '%')
 		return (ft_print_percent());
-	else
-	{
-		ft_putchar_fd(format, 1);
-		return (1);
-	}
+	return (ft_print_char(format));
 }
 
 int	ft_printf(const char *format, ...)
 {
 	int		count;
+	int		ret;
 	va_list	args;
 
 	if (format == NULL)
 		return (-1);
 	count = 0;
+	ret = 0;
 	va_start(args, format);
 	while (*format)
 	{
 		if (*format == '%' && *(format + 1))
-		{
-			format++;
-			count += ft_handle_format(*format, &args);
-		}
+			ret = ft_handle_format(*++format, &args);
 		else
-		{
-			ft_putchar_fd(*format, 1);
-			count++;
-		}
+			ret = ft_print_char(*format);
+		if (ret == -1)
+			break ;
+		count += ret;
 		format++;
 	}
 	va_end(args);
+	if (ret == -1)
+		return (-1);
 	return (count);
 }

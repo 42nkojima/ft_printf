@@ -6,20 +6,24 @@
 /*   By: nkojima <nkojima@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/29 22:38:40 by nkojima           #+#    #+#             */
-/*   Updated: 2025/05/30 23:16:28 by nkojima          ###   ########.fr       */
+/*   Updated: 2026/11/30 02:05:44 by nkojima          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
-#include "libft.h"
 
 int	ft_print_string(char *str)
 {
+	int	count;
+
 	if (!str)
+		str = "(null)";
+	count = 0;
+	while (str[count])
 	{
-		ft_putstr_fd("(null)", 1);
-		return (6);
+		if (ft_print_char(str[count]) == -1)
+			return (-1);
+		count++;
 	}
-	ft_putstr_fd(str, 1);
-	return (ft_strlen(str));
+	return (count);
 }

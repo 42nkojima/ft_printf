@@ -11,19 +11,19 @@
 /* ************************************************************************** */
 
 #include "ft_printf.h"
-#include "libft.h"
 
 int	ft_print_decimal(int n)
 {
 	int	count;
 
-	count = 0;
 	if (n < 0)
 	{
-		ft_putchar_fd('-', 1);
-		count = 1 + ft_print_unsigned((unsigned int)(-n));
+		if (ft_print_char('-') == -1)
+			return (-1);
+		count = ft_print_unsigned(-(unsigned int)n);
+		if (count == -1)
+			return (-1);
+		return (count + 1);
 	}
-	else
-		count = ft_print_unsigned((unsigned int)n);
-	return (count);
+	return (ft_print_unsigned((unsigned int)n));
 }

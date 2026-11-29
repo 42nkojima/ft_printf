@@ -16,10 +16,12 @@ int	ft_print_pointer(void *ptr)
 {
 	int	count;
 
-	count = 0;
 	if (!ptr)
-		return (write(1, "(nil)", 5));
-	count += write(1, "0x", 2);
-	count += ft_putptr_hex((unsigned long)ptr);
-	return (count);
+		return (ft_print_string("(nil)"));
+	if (ft_print_string("0x") == -1)
+		return (-1);
+	count = ft_putptr_hex((unsigned long)ptr);
+	if (count == -1)
+		return (-1);
+	return (count + 2);
 }
