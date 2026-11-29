@@ -23,10 +23,10 @@
 
 int	ft_printf(const char *format, ...);
 
-int	ft_put_base(unsigned long n, char *base);
+int	ft_put_base(unsigned long n, const char *base);
 
 int	ft_print_char(int c);
-int	ft_print_string(char *str);
+int	ft_print_string(const char *str);
 int	ft_print_pointer(void *ptr);
 int	ft_print_decimal(int n);
 

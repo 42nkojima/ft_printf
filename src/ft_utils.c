@@ -13,7 +13,7 @@
 #include "ft_printf.h"
 #include "libft.h"
 
-int	ft_put_base(unsigned long n, char *base)
+int	ft_put_base(unsigned long n, const char *base)
 {
 	int		count;
 	size_t	base_len;
