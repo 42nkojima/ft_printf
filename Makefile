@@ -23,6 +23,7 @@ SRCS     = src/ft_printf.c \
            src/conversions/ft_print_string.c \
            src/libft/ft_strlen.c
 OBJS     = $(SRCS:.c=.o)
+DEPS     = $(OBJS:.o=.d)
 
 all: $(NAME)
 
@@ -30,18 +31,20 @@ $(NAME): $(OBJS)
 	$(AR) rcs $@ $^
 
 %.o: %.c
-	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
+	$(CC) $(CFLAGS) $(INCLUDES) -MMD -MP -c $< -o $@
 
 test: $(NAME)
 	$(CC) $(CFLAGS) $(INCLUDES) main.c -L. -lftprintf -o test_printf
 	./test_printf
 
 clean:
-	$(RM) $(OBJS) test_printf
+	$(RM) $(OBJS) $(DEPS) test_printf
 
 fclean: clean
 	$(RM) $(NAME)
 
 re: fclean all
+
+-include $(DEPS)
 
 .PHONY: all clean fclean re test
