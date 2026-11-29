@@ -6,11 +6,12 @@
 /*   By: nkojima <nkojima@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/29 17:33:34 by nkojima           #+#    #+#             */
-/*   Updated: 2026/11/30 01:56:03 by nkojima          ###   ########.fr       */
+/*   Updated: 2026/11/30 02:16:45 by nkojima          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
+#include <stdarg.h>
 
 static int	ft_handle_format(char format, va_list *args)
 {
@@ -37,7 +38,7 @@ int	ft_printf(const char *format, ...)
 	int		ret;
 	va_list	args;
 
-	if (format == NULL)
+	if (!format)
 		return (-1);
 	count = 0;
 	ret = 0;
