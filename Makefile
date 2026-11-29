@@ -16,11 +16,11 @@ CFLAGS   = -Wall -Wextra -Werror
 INCLUDES = -I include
 
 SRCS     = src/ft_printf.c \
-           src/ft_utils.c \
            src/conversions/ft_print_char.c \
            src/conversions/ft_print_decimal.c \
            src/conversions/ft_print_pointer.c \
-           src/conversions/ft_print_string.c
+           src/conversions/ft_print_string.c \
+           src/conversions/ft_put_base.c
 OBJS     = $(SRCS:.c=.o)
 DEPS     = $(OBJS:.o=.d)
 
