@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ft_printf.h"
+#include "ft_printf_internal.h"
 #include <stdarg.h>
 
 static int	ft_handle_format(char format, va_list *args)

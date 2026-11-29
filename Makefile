@@ -13,7 +13,7 @@
 NAME     = libftprintf.a
 CC       = cc
 CFLAGS   = -Wall -Wextra -Werror
-INCLUDES = -I include
+INCLUDES = -I include -I src
 
 SRCS     = src/ft_printf.c \
            src/conversions/ft_print_char.c \
