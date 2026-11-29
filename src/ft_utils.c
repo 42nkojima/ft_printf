@@ -11,14 +11,15 @@
 /* ************************************************************************** */
 
 #include "ft_printf.h"
-#include "libft.h"
 
 int	ft_put_base(unsigned long n, const char *base)
 {
-	int		count;
-	size_t	base_len;
+	int				count;
+	unsigned long	base_len;
 
-	base_len = ft_strlen(base);
+	base_len = 0;
+	while (base[base_len])
+		base_len++;
 	count = 0;
 	if (n >= base_len)
 	{

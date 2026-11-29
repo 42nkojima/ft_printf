@@ -13,15 +13,14 @@
 NAME     = libftprintf.a
 CC       = cc
 CFLAGS   = -Wall -Wextra -Werror
-INCLUDES = -I include -I src/libft/include
+INCLUDES = -I include
 
 SRCS     = src/ft_printf.c \
            src/ft_utils.c \
            src/conversions/ft_print_char.c \
            src/conversions/ft_print_decimal.c \
            src/conversions/ft_print_pointer.c \
-           src/conversions/ft_print_string.c \
-           src/libft/ft_strlen.c
+           src/conversions/ft_print_string.c
 OBJS     = $(SRCS:.c=.o)
 DEPS     = $(OBJS:.o=.d)
 
