@@ -20,9 +20,7 @@ ARFLAGS   = rcs
 #################################
 #         Source & Objects      #
 #################################
-SRC_FILES = strlen \
-			putchar_fd \
-			putstr_fd
+SRC_FILES = strlen
 SRCS 	   = $(addprefix ft_, $(addsuffix .c, $(SRC_FILES)))
 OBJS       = $(SRCS:.c=.o)
 

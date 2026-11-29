@@ -33,9 +33,7 @@ CONV_FILES   = ft_print_char \
                ft_print_string \
                ft_print_unsigned
 
-LIBFT_FILES  = ft_strlen \
-               ft_putchar_fd \
-               ft_putstr_fd
+LIBFT_FILES  = ft_strlen
 
 #################################
 #        Paths & Objects        #

@@ -17,7 +17,5 @@
 # include <unistd.h>
 
 size_t	ft_strlen(const char *str);
-void	ft_putchar_fd(char c, int fd);
-void	ft_putstr_fd(char *str, int fd);
 
 #endif
