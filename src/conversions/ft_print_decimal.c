@@ -20,10 +20,10 @@ int	ft_print_decimal(int n)
 	{
 		if (ft_print_char('-') == -1)
 			return (-1);
-		count = ft_print_unsigned(-(unsigned int)n);
+		count = ft_put_base(-(unsigned int)n, DECIMAL);
 		if (count == -1)
 			return (-1);
 		return (count + 1);
 	}
-	return (ft_print_unsigned((unsigned int)n));
+	return (ft_put_base((unsigned int)n, DECIMAL));
 }

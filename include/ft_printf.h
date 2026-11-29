@@ -17,20 +17,17 @@
 # include <stdlib.h>
 # include <unistd.h>
 
+# define DECIMAL "0123456789"
+# define HEX_LOWER "0123456789abcdef"
+# define HEX_UPPER "0123456789ABCDEF"
+
 int	ft_printf(const char *format, ...);
 
-int	ft_put_hex(unsigned int n, char *base);
-int	ft_putptr_hex(unsigned long num);
-int	ft_put_unsigned(unsigned int n);
+int	ft_put_base(unsigned long n, char *base);
 
 int	ft_print_char(int c);
 int	ft_print_string(char *str);
 int	ft_print_pointer(void *ptr);
 int	ft_print_decimal(int n);
-int	ft_print_integer(int n);
-int	ft_print_unsigned(unsigned int n);
-int	ft_print_hex_lower(unsigned int n);
-int	ft_print_hex_upper(unsigned int n);
-int	ft_print_percent(void);
 
 #endif

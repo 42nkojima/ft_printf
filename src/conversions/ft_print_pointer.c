@@ -20,7 +20,7 @@ int	ft_print_pointer(void *ptr)
 		return (ft_print_string("(nil)"));
 	if (ft_print_string("0x") == -1)
 		return (-1);
-	count = ft_putptr_hex((unsigned long)ptr);
+	count = ft_put_base((unsigned long)ptr, HEX_LOWER);
 	if (count == -1)
 		return (-1);
 	return (count + 2);

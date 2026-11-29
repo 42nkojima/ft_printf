@@ -25,13 +25,8 @@ PRINTF_FILES = ft_printf \
 
 CONV_FILES   = ft_print_char \
                ft_print_decimal \
-               ft_print_hex_lower \
-               ft_print_hex_upper \
-               ft_print_integer \
-               ft_print_percent \
                ft_print_pointer \
-               ft_print_string \
-               ft_print_unsigned
+               ft_print_string
 
 LIBFT_FILES  = ft_strlen
 

@@ -20,18 +20,14 @@ static int	ft_handle_format(char format, va_list *args)
 		return (ft_print_string(va_arg(*args, char *)));
 	else if (format == 'p')
 		return (ft_print_pointer(va_arg(*args, void *)));
-	else if (format == 'd')
+	else if (format == 'd' || format == 'i')
 		return (ft_print_decimal(va_arg(*args, int)));
-	else if (format == 'i')
-		return (ft_print_integer(va_arg(*args, int)));
 	else if (format == 'u')
-		return (ft_print_unsigned(va_arg(*args, unsigned int)));
+		return (ft_put_base(va_arg(*args, unsigned int), DECIMAL));
 	else if (format == 'x')
-		return (ft_print_hex_lower(va_arg(*args, unsigned int)));
+		return (ft_put_base(va_arg(*args, unsigned int), HEX_LOWER));
 	else if (format == 'X')
-		return (ft_print_hex_upper(va_arg(*args, unsigned int)));
-	else if (format == '%')
-		return (ft_print_percent());
+		return (ft_put_base(va_arg(*args, unsigned int), HEX_UPPER));
 	return (ft_print_char(format));
 }
 
