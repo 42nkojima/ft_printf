@@ -2,3 +2,4 @@ en.subject.pdf
 **/*.o
 test_printf
 **/*.d
+libftprintf.a
