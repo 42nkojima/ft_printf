@@ -21,7 +21,8 @@ SRCS     = src/ft_printf.c \
            src/conversions/ft_print_pointer.c \
            src/conversions/ft_print_string.c \
            src/conversions/ft_put_base.c
-OBJS     = $(SRCS:.c=.o)
+OBJDIR   = objs
+OBJS     = $(SRCS:src/%.c=$(OBJDIR)/%.o)
 DEPS     = $(OBJS:.o=.d)
 
 all: $(NAME)
@@ -29,7 +30,8 @@ all: $(NAME)
 $(NAME): $(OBJS)
 	$(AR) rcs $@ $^
 
-%.o: %.c
+$(OBJDIR)/%.o: src/%.c
+	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) $(INCLUDES) -MMD -MP -c $< -o $@
 
 test: $(NAME)
@@ -37,7 +39,7 @@ test: $(NAME)
 	./test_printf
 
 clean:
-	$(RM) $(OBJS) $(DEPS) test_printf
+	$(RM) -r $(OBJDIR) test_printf
 
 fclean: clean
 	$(RM) $(NAME)

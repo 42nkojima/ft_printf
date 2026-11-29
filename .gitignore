@@ -1,5 +1,4 @@
 en.subject.pdf
-**/*.o
+objs/
 test_printf
-**/*.d
 libftprintf.a
